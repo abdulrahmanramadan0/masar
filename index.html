@@ -370,8 +370,8 @@ dialog::backdrop{background:#2b302cb3}
 /* ===== تصميم الدوام وموادي ===== */
 .dch button{font:inherit;border:0;cursor:pointer;background:var(--hbtn);color:#fff;border-radius:14px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 .dch button.td{background:var(--y);color:#1d2a10;font-weight:700}
-.tl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin:10px 0;align-items:start}
-.tl>time{font-size:13px;color:var(--mut);padding-top:14px;text-align:center}
+.tml{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin:10px 0;align-items:start}
+.tml>time{font-size:13px;color:var(--mut);padding-top:14px;text-align:center}
 .tc{background:var(--card);border:1px solid var(--ln);border-radius:var(--rad);padding:12px 14px;box-shadow:var(--sh)}
 .tc b{display:block;font-size:17px}.tc small{color:var(--mut);font-size:12.5px}
 .tc.past{opacity:.6;background:var(--gl)}
@@ -443,11 +443,11 @@ body.shopen{overflow:hidden}
 /* ===== كل الفصول، التقرير، الإشعارات، الدخول ===== */
 .sc{background:var(--card);border:1px solid var(--ln);border-radius:var(--rad);margin-bottom:10px;box-shadow:var(--sh)}
 .sh2{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:16px;cursor:pointer;text-align:start}
-.st{font-size:17px;font-weight:700}.st small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
-.sg{font-size:24px;color:var(--gt)}
+.sct{font-size:17px;font-weight:700}.sct small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.scg{font-size:24px;color:var(--gt)}
 .sb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.22,.8,.2,1)}
 .sc.open .sb{grid-template-rows:1fr;visibility:visible}
-.si{overflow:hidden;min-height:0;padding:0 16px}.sc.open .si{padding-bottom:14px}
+.sci{overflow:hidden;min-height:0;padding:0 16px}.sc.open .sci{padding-bottom:14px}
 .imp{display:block;text-align:center;border:1.5px dashed var(--g);color:var(--gt);border-radius:var(--rad);padding:14px;font-weight:700;cursor:pointer;margin-top:12px}
 .rs{padding:6px 16px}.rr{display:flex;justify-content:space-between;align-items:center;padding:10px 0}.rr span{color:var(--mut)}.rr b{font-size:16px}.rr .big{font-size:26px;color:var(--gt)}
 .rsm{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px}.rsm .pg{flex:1;margin:0}.rsm .pg i{display:block;height:100%;background:var(--g);border-radius:9px}
@@ -483,9 +483,9 @@ main{max-width:1180px}
 #body.vu table:has(tr[data-i]) tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #body.vu table:has(tr[data-i]) tr[data-i]{margin:0}
 .sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.sl .sc{margin:0}
-#body:has(.tl){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);column-gap:20px;align-items:start}
-#body:has(.tl)>.tl{grid-column:1}#body:has(.tl)>.busc,#body:has(.tl)>.card:not(details){grid-column:2;grid-row:1;margin-top:10px}
-#body:has(.tl)>details.card,#body:has(.tl)>.card:last-child{grid-column:1/-1}
+#body:has(.tml){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);column-gap:20px;align-items:start}
+#body:has(.tml)>.tml{grid-column:1}#body:has(.tml)>.busc,#body:has(.tml)>.card:not(details){grid-column:2;grid-row:1;margin-top:10px}
+#body:has(.tml)>details.card,#body:has(.tml)>.card:last-child{grid-column:1/-1}
 #body:has(.rs)>.np{max-width:760px;margin-inline:auto}
 .sh-ov{align-items:center}.sh{border-radius:24px;max-height:86vh;padding-bottom:20px}
 dialog[aria-label="الإشعارات"]{height:min(86dvh,760px);max-height:86dvh;border-radius:24px;margin:auto}
@@ -616,7 +616,7 @@ let DSEL=null;
 function selDay(){const n=now();return DSEL!=null&&SCH.days[DSEL]?DSEL:(SCH.days[n.d]?n.d:Math.min(...Object.keys(SCH.days).map(Number)))}
 function dayTL(){const n=now(),d=selDay(),isT=n.d==d;return mgl(SCH.days[d]).map(x=>{const brk=x[3]=='b',past=isT&&tm(x[1])<=n.m,cur=isT&&!past&&tm(x[0])<=n.m,cls=brk?'brk':cur?'now':past?'past':'';
 const body=brk?`<span>${esc(x[2])}</span>`:`${cur?`<span class="pill">الآن · باقي ${Math.max(0,tm(x[1])-n.m)} دقيقة</span>`:''}<b>${esc(x[2])}</b><small>${x[3]?(x[3]=='ن'?'نظري':'عملي')+' · ':''}${esc(x[4])} · ${RM}</small>${cur?`<div class="pg"><i style="width:${Math.min(100,Math.max(0,(n.m-tm(x[0]))/(tm(x[1])-tm(x[0]))*100))}%"></i></div>`:''}`;
-return `<div class="tl"><time dir="ltr">${x[0]}</time><div class="tc ${cls}">${body}</div></div>`}).join('')}
+return `<div class="tml"><time dir="ltr">${x[0]}</time><div class="tc ${cls}">${body}</div></div>`}).join('')}
 function busCard(d){const p=gp(),sel=bsel(p);if(!p)return `<div class="card"><b>باص الجامعة</b><p class="mut">اختر الموقف الذي تركب منه لنخبرك بموعد الباص.</p>${sel}</div>`;
 const b=BUS[p.l],x=b.d[d],go=x?x[0][p.s]:null;
 return `<div class="busc"><div><b>باص الجامعة</b><small class="mut" style="display:block">موقفك: ${esc(b.s[p.s])}</small><details class="bchg"><summary>تغيير الموقف</summary>${sel}</details></div>${go?`<div style="text-align:center"><div class="t" dir="ltr">${go}</div><small class="mut">يمر ${tm(go)<720?'صباحاً':'مساءً'}</small></div>`:'<small class="mut">لا باص في هذا اليوم</small>'}</div>`}
@@ -712,7 +712,7 @@ document.querySelectorAll('[data-sg]').forEach(el=>{const c=calc(ME.courses.filt
 var SEL=1;function viewC(){const cs=ME.courses,ss=[...new Set(cs.map(c=>c.s))].sort((a,b)=>a-b);
 $('#body').innerHTML=`<details class="card np"><summary><b>إضافة مواد يدوياً</b></summary><div class="row"><div><label>الفصل</label><select id="sn">${[1,2,3,4,5,6,7,8].map(i=>`<option${i==SEL?' selected':''}>${i}</option>`).join('')}</select></div><div><button class="btn" id="ac">أضف مواد الفصل</button></div></div><p class="mut">بتنضاف مواد الفصل بساعاتها وانت بس بتكتب العلامة. ولأي مادة غير موجودة أضفها يدوياً:</p>
 <div class="row"><div><label>اسم المادة</label><input id="mn"></div><div><label>الساعات</label><input id="mh" type="number" min="1" max="6"></div><div><button class="btn s" id="am">أضف مادة</button></div></div></details>
-${ss.length?`<div class="sl">${ss.map(s=>{const L=cs.filter(c=>c.s==s),a=calc(L),cur=s==ME.cur,hh=L.reduce((x,c)=>x+(+c.h||0),0);return`<div class="sc${cur?' cur':''}"><button type="button" class="sh2" data-so="${s}" aria-expanded="false"><span class="st">الفصل ${s}${cur?' · الحالي':''}<small>${cur?L.length+' مواد':hh+' ساعة'}</small></span><b class="sg">${a.h?a.G.toFixed(2):'—'}</b></button><span data-sg="${s}" hidden></span><div class="sb"><div class="si"><table><tr><th>المادة</th><th>ساعات</th><th>العلامة</th><th>التقدير</th><th>النقاط</th><th class="np"></th></tr>${cs.map((c,i)=>c.s==s?`<tr data-i="${i}"><td><input class="nm" value="${esc(c.n)}"></td><td><input class="hh" type="number" min="1" max="6" value="${c.h}"></td><td><input class="gi" type="number" min="0" max="100" value="${has(c)?c.g:''}"></td><td class="lt"></td><td class="pt"></td><td class="np"><button class="x" data-d="${i}" aria-label="حذف">×</button></td></tr>`:'').join('')}</table></div></div></div>`}).join('')}</div>`:'<p class="mut">ما في مواد لسا. استورد الكشف أو اختر فصلاً واضغط «أضف مواد الفصل».</p>'}
+${ss.length?`<div class="sl">${ss.map(s=>{const L=cs.filter(c=>c.s==s),a=calc(L),cur=s==ME.cur,hh=L.reduce((x,c)=>x+(+c.h||0),0);return`<div class="sc${cur?' cur':''}"><button type="button" class="sh2" data-so="${s}" aria-expanded="false"><span class="sct">الفصل ${s}${cur?' · الحالي':''}<small>${cur?L.length+' مواد':hh+' ساعة'}</small></span><b class="scg">${a.h?a.G.toFixed(2):'—'}</b></button><span data-sg="${s}" hidden></span><div class="sb"><div class="sci"><table><tr><th>المادة</th><th>ساعات</th><th>العلامة</th><th>التقدير</th><th>النقاط</th><th class="np"></th></tr>${cs.map((c,i)=>c.s==s?`<tr data-i="${i}"><td><input class="nm" value="${esc(c.n)}"></td><td><input class="hh" type="number" min="1" max="6" value="${c.h}"></td><td><input class="gi" type="number" min="0" max="100" value="${has(c)?c.g:''}"></td><td class="lt"></td><td class="pt"></td><td class="np"><button class="x" data-d="${i}" aria-label="حذف">×</button></td></tr>`:'').join('')}</table></div></div></div>`}).join('')}</div>`:'<p class="mut">ما في مواد لسا. استورد الكشف أو اختر فصلاً واضغط «أضف مواد الفصل».</p>'}
 <label class="imp np">استيراد كشف العلامات (PDF)<input id="pf2" type="file" accept="application/pdf" hidden></label><p class="mut np" id="im2" role="status"></p>`;
 rows();
 $('#sn').onchange=()=>{SEL=+$('#sn').value};$('#ac').onclick=()=>{const s=+$('#sn').value;SEL=s;CAT[s-1].forEach(x=>{const[k,n,h]=x.split('|');if(!cs.some(c=>c.k==k))cs.push({k,n,h:+h,g:'',s})});save();viewC();paint()};
