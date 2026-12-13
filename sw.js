@@ -1,6 +1,6 @@
 /* مسار - Service Worker
    غيّر رقم الإصدار هنا عند كل نشر لتُحذف الكاشات القديمة تلقائياً. */
-const CACHE_NAME = 'masar-v10';
+const CACHE_NAME = 'masar-v11';
 
 /* النطاق القديم (GitHub Pages): ينظّف نفسه ويحوّل كل شيء إلى النطاق الرسمي الجديد */
 const OLD_HOST = 'abdulrahmanramadan0.github.io';
@@ -129,7 +129,7 @@ self.addEventListener('notificationclick', (event) => {
   } catch (e) {}
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => {
-      for (const c of cs) { if (c.url.startsWith(self.registration.scope) && 'focus' in c) return c.focus(); }
+      for (const c of cs) { if (c.url.startsWith(self.registration.scope) && 'focus' in c) { const n = new URL(target).searchParams.get('n'); if (n) c.postMessage({ type: 'open', id: n }); return c.focus(); } }
       return self.clients.openWindow(target);
     })
   );
